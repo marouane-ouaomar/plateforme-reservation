@@ -1,0 +1,21 @@
+# Variante : réutiliser les conteneurs PostgreSQL (5432) et MongoDB (27017) déjà en service sur la machine.
+# Seule l'application est démarrée ; elle crée la base « booking » dans votre PostgreSQL au premier lancement.
+# Démarrage :  docker compose -f docker-compose.existing.yml up -d --build
+name: plateforme-reservation-existant
+
+services:
+  api:
+    build: .
+    container_name: reservation_api
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      POSTGRES_DSN: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change-me}@host.docker.internal:5432/${POSTGRES_DB:-booking}
+      MONGO_URL: mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-change-me}@host.docker.internal:27017/?authSource=admin
+      MONGO_DB: ${MONGO_DB:-booking}
+      AUTO_SEED: ${AUTO_SEED:-1}
+      ENABLE_TEST_FLAGS: ${ENABLE_TEST_FLAGS:-1}
+      ENABLE_DEMO: ${ENABLE_DEMO:-1}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    restart: unless-stopped

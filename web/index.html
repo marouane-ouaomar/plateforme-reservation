@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Escale · Hôtels et riads au Maroc</title>
+  <meta name="description" content="Recherchez un hôtel par ville, dates, prix et note, puis réservez une chambre réellement disponible.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <a class="skip" href="#app">Aller au contenu</a>
+  <header class="topbar glass">
+    <div class="topbar-inner">
+      <a class="brand" href="/" data-link aria-label="Escale, accueil">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#D6304B"/><path d="M8 24V14.5C8 10 11.6 7 16 7s8 3 8 7.5V24h-4v-9.2c0-2-1.7-3.6-4-3.6s-4 1.6-4 3.6V24z" fill="#fff"/></svg>
+        <span>Escale</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/" data-link data-nav="home">Séjours</a>
+        <a href="/reservation" data-link data-nav="reservation">Ma réservation</a>
+        <a href="/statistiques" data-link data-nav="statistiques">Statistiques</a>
+      </nav>
+    </div>
+  </header>
+  <main id="app" tabindex="-1"></main>
+  <footer class="footer">
+    <p>Projet de bases de données M1 · PostgreSQL pour les disponibilités, MongoDB pour les fiches et les avis. Les illustrations sont générées.</p>
+  </footer>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <dialog id="dialog" class="glass dialog" aria-labelledby="dialog-title"></dialog>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
