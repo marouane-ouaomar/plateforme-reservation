@@ -1,5 +1,7 @@
 # Escale : plateforme de réservation d'hôtels (PostgreSQL + MongoDB)
 
+[Télécharger le rapport final au format Word](docs/Rapport_Projet_Plateforme_Reservation_Ouaomar_Marouane.docx)
+
 Projet de bases de données (Master M1). L'application permet de **rechercher un hôtel par ville, dates, prix et note, puis de réserver une chambre sans conflit**.
 
 | Base | Rôle |
@@ -108,4 +110,4 @@ ARCHITECTURE.md      architecture, choix techniques, modèles de données
 
 ## Limites connues
 
-Voir la section « Limites » du rapport et d'`ARCHITECTURE.md` : paiement simulé, pas de transaction distribuée entre les deux bases (cohérence éventuelle réparée par `reconcile.py`), photos générées, authentification minimale (code de réservation + e-mail).
+Voir les [limites de l’architecture](ARCHITECTURE.md) : paiement simulé, pas de transaction distribuée entre les deux bases (cohérence éventuelle réparée par `reconcile.py`), photos générées, authentification minimale (code de réservation + e-mail).
