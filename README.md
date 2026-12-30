@@ -9,9 +9,15 @@ Projet de bases de données (Master M1). L'application permet de **rechercher un
 
 Les deux bases sont déployées avec Docker Compose et utilisées par une même application Python (FastAPI) qui sert aussi l'interface web.
 
+Une recherche commence dans MongoDB pour sélectionner les hôtels selon la ville et la note. FastAPI transmet leurs identifiants à PostgreSQL, qui vérifie la disponibilité et calcule le prix de chaque nuit. À la réservation, PostgreSQL enregistre le séjour et son paiement simulé dans une seule transaction. La période est semi-ouverte : une chambre libérée le matin du départ peut être réservée pour la nuit suivante.
+
+La clé `hotel.hotel_id` correspond au champ `_id` de la fiche MongoDB. Le script [de réconciliation](scripts/reconcile.py) détecte les écarts entre les deux bases. Les [choix de modélisation](ARCHITECTURE.md) et le [schéma SQL](db/postgres/01_schema.sql) détaillent cette répartition.
+
 ## Démarrage rapide (Docker)
 
 Prérequis : Docker Desktop (ou Docker Engine + Compose v2).
+
+Exécutez les commandes depuis la racine du dépôt. Sous PowerShell, copiez la configuration avec `Copy-Item .env.example .env`.
 
 ```bash
 cp .env.example .env          # adaptez les mots de passe si besoin
@@ -54,6 +60,8 @@ docker compose exec api python scripts/benchmark.py
 # cohérence PostgreSQL <-> MongoDB (--fix répare)
 docker compose exec api python scripts/reconcile.py
 ```
+
+Pour arrêter la plateforme en conservant les données, utilisez `docker compose down`. Au prochain démarrage, Compose réutilise les volumes PostgreSQL et MongoDB.
 
 ## Exécution sans Docker (développement)
 
